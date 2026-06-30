@@ -1,0 +1,43 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: mindzy-postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "15432:5432"
+    volumes:
+      - mindzy_postgres_data:/var/lib/postgresql/data
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: mindzy-ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - mindzy_ollama_data:/root/.ollama
+
+  backend:
+    build:
+      context: ./backend
+    container_name: mindzy-backend
+    depends_on:
+      - postgres
+      - ollama
+    ports:
+      - "18080:8080"
+    environment:
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL}
+      OLLAMA_MODEL: ${OLLAMA_MODEL}
+      SPRING_DATASOURCE_URL: ${SPRING_DATASOURCE_URL}
+      SPRING_DATASOURCE_USERNAME: ${SPRING_DATASOURCE_USERNAME}
+      SPRING_DATASOURCE_PASSWORD: ${SPRING_DATASOURCE_PASSWORD}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY}
+      SUPPORT_EMAIL: ${SUPPORT_EMAIL}
+      APP_PASSWORD: ${APP_PASSWORD}
+
+volumes:
+  mindzy_postgres_data:
+  mindzy_ollama_data:
