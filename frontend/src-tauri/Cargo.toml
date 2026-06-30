@@ -1,0 +1,24 @@
+[package]
+name = "mindzy-desktop"
+version = "0.0.0"
+description = "Mindzy desktop app"
+authors = ["Mindzy"]
+edition = "2021"
+
+[lib]
+name = "mindzy_desktop_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+time = "=0.3.41"
+
+[profile.dev]
+incremental = false
+
+[profile.release]
+incremental = false
+

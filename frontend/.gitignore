@@ -61,3 +61,7 @@ typings/
 
 # Environment files
 .env
+
+# Tauri
+src-tauri/target/
+src-tauri/gen/
