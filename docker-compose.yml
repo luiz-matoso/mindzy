@@ -37,6 +37,7 @@ services:
       JWT_SECRET_KEY: ${JWT_SECRET_KEY}
       SUPPORT_EMAIL: ${SUPPORT_EMAIL}
       APP_PASSWORD: ${APP_PASSWORD}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS}
 
 volumes:
   mindzy_postgres_data:
