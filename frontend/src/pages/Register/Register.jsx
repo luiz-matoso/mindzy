@@ -13,7 +13,7 @@ const Register = () => {
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
 
-  const BASE_URL = "http://localhost:8080";
+  const BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
   const onSubmitHandler = async (e) => {
     e.preventDefault();
@@ -27,7 +27,7 @@ const Register = () => {
         });
 
         toast.success(t("toastCadastro.success"));
-        navigate("/verify_account", { state: { email: email } });
+        navigate("/login");
       } else {
         toast.error(t("toastCadastro.error"));
       }
